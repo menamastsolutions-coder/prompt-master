@@ -1,0 +1,7 @@
+{
+  "name": "usage-meter",
+  "version": "0.1.0",
+  "description": "A usage row above the prompt box: this session's cost and context, today's cost, and your 5-hour and weekly limits with reset times.",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

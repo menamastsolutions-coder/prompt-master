@@ -44,3 +44,21 @@ claude plugin install prompt-master --marketplace menamastsolutions-coder/prompt
 In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `menamastsolutions-coder/prompt-master`, then Add plugin.
 
 To update after a new version: in Plugins, open the marketplace and press **Sync** (or run `/plugin marketplace update prompt-master`), then start a new session.
+
+## Also in this marketplace: Usage Meter
+
+A second mod, `usage-meter`, adds a usage row above the prompt box:
+
+- **This session:** what this session has cost so far, and how full the context window is.
+- **Today:** what today's sessions have cost together (counted from when the mod is installed).
+- **5-hour limit** and **Weekly limit:** how much of your plan's limits you have used, with a colored bar (green, then orange past 70%, red past 90%) and when each resets. These show after Claude's first reply, on a subscription plan.
+
+Costs are estimates worked out on your computer, not your bill.
+
+Install it the same way:
+
+```
+/plugin install usage-meter --marketplace menamastsolutions-coder/prompt-master
+```
+
+In the desktop app: + → Plugins → Sync the prompt-master marketplace → Add plugin on **usage-meter**.
