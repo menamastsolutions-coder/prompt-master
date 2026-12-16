@@ -1,1 +1,7 @@
-{ "name": "prompt-master", "version": "0.2.0", "description": "A Prompt Master button beside the prompt box: one press improves the draft you typed." }
+{
+  "name": "prompt-master",
+  "version": "0.3.0",
+  "description": "A Prompt Master button above the prompt box: reads your rough prompt, asks a few questions, optimizes it, and lets you review it before sending.",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
