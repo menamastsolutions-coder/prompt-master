@@ -26,17 +26,17 @@ Use the user's answers to the clarifying questions, if any. Do not invent facts 
 Write in the same language as the rough prompt.
 Return only the optimized prompt itself: no preamble, no explanation, no code fences.`
 
+// The API refuses maxItems, and minItems above 1, with a 400: parseQuestions holds the counts instead.
 const QUESTIONS_SCHEMA = {
   type: 'object',
   properties: {
     questions: {
       type: 'array',
-      maxItems: 4,
       items: {
         type: 'object',
         properties: {
           question: { type: 'string' },
-          options: { type: 'array', minItems: 2, maxItems: 3, items: { type: 'string' } },
+          options: { type: 'array', items: { type: 'string' } },
         },
         required: ['question', 'options'],
         additionalProperties: false,
@@ -59,9 +59,11 @@ function parseQuestions(text: string): Question[] {
         (q): q is Question =>
           typeof q?.question === 'string' &&
           Array.isArray(q?.options) &&
+          q.options.length >= 2 &&
           q.options.every((o: unknown) => typeof o === 'string'),
       )
       .slice(0, 4)
+      .map(q => ({ question: q.question, options: q.options.slice(0, 3) }))
   } catch {
     return []
   }
@@ -119,7 +121,8 @@ async function improve($: EngineInterface, draft: string, isQuick: boolean) {
       })
 
       if (!reading.isAnswered) {
-        $.ui.toast('Prompt Master could not read the prompt; your draft is untouched')
+        const why = reading.reason === 'api-error' ? `API error ${reading.status ?? 'no response'}` : reading.reason
+        $.ui.toast(`Prompt Master could not read the prompt (${why}); your draft is untouched`)
 
         return
       }

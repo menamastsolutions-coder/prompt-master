@@ -1,6 +1,6 @@
 {
   "name": "prompt-master",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A Prompt Master button above the prompt box: reads your rough prompt, asks a few questions, optimizes it, and lets you review it before sending.",
   "license": "MIT",
   "types": "./types/index.d.ts"
