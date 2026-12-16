@@ -1,6 +1,6 @@
 # Prompt Master
 
-A Claude Code mod that adds a **✨ Prompt Master** button beside the prompt box. Type a rough prompt, press the button, and it:
+A Claude Code mod that adds a **✨ Prompt Master** button in the row directly above the prompt box. Type a rough prompt, press the button, and it:
 
 1. **Reads** your draft and finds what is missing or unclear.
 2. **Asks** up to 4 short clarifying questions (with suggested answers, or type your own).
@@ -9,7 +9,9 @@ A Claude Code mod that adds a **✨ Prompt Master** button beside the prompt box
 
 Closing a question or any error leaves your draft untouched. Each press makes two extra Sonnet calls, counted in your session usage.
 
-The button shows on the terminal and in the desktop app's Code tab.
+The button shows on every surface (terminal, desktop app, VS Code). You can also type `/prompt-master <your rough prompt>` instead of pressing it.
+
+After installing, start a new session (or restart Claude) if the button does not appear right away.
 
 ## Install
 
